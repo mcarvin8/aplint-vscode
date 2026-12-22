@@ -36,4 +36,4 @@ Use Node 24 and an authenticated GitHub CLI. Run `npm ci`, then `npm run server`
 - `npm run test:host` runs the built extension against the native server in a temporary workspace.
 - `npm run package` builds a platform-specific VSIX. Pass a target such as `npm run package -- linux-x64` to cross-package.
 
-Release Please manages versions. Releases attach packages for Windows, macOS, Linux and Alpine on x64 and ARM64. Marketplace publishing requires an OIDC policy for this repository's `release.yml` and the repository variable `PUBLISH_MARKETPLACE=true`.
+Release Please manages versions. Releases attach packages for Windows, macOS, Linux and Alpine on x64 and ARM64. When Release Please creates a release, the workflow automatically publishes all eight packages to the VS Code Marketplace using OIDC.
