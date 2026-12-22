@@ -61,5 +61,5 @@ jobs:
         env:
           TAG: ${{ needs.release-please.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
-      - if: vars.PUBLISH_MARKETPLACE == 'true'
+      - name: Publish to the VS Code Marketplace
         run: npx vsce publish --oidc --packagePath *.vsix
