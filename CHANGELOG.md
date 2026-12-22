@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/mcarvin8/aplint-vscode/compare/v0.1.0...v0.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* distinguish aplint from the existing APLint Marketplace listing ([#5](https://github.com/mcarvin8/aplint-vscode/issues/5)) ([07603c1](https://github.com/mcarvin8/aplint-vscode/commit/07603c1b151a057a9b47b5a233712cbaac97459a))
+
 ## [0.1.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.0.1...v0.1.0) (2026-12-22)
 
 
