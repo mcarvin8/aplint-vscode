@@ -110,5 +110,6 @@
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
-  "type": "commonjs"
+  "type": "commonjs",
+  "icon": "images/icon.png"
 }
