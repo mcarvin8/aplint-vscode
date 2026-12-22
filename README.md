@@ -1,6 +1,6 @@
 # aplint for VS Code
 
-[![VS Code](https://img.shields.io/badge/VS%20Code-1.100%2B-007ACC)](https://marketplace.visualstudio.com/items?itemName=mcarvin8.aplint-vscode)
+[![VS Code Marketplace](https://img.shields.io/github/v/release/mcarvin8/aplint-vscode?label=VS%20Code)](https://marketplace.visualstudio.com/items?itemName=mcarvin8.aplint-vscode)
 [![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
 
