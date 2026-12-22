@@ -1,0 +1,9 @@
+node_modules/
+bin/
+dist/
+coverage/
+out/
+*.vsix
+.vscode-test/
+.sf/
+.sfdx/

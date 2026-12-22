@@ -1,0 +1,114 @@
+{
+  "name": "aplint-vscode",
+  "version": "0.0.1",
+  "displayName": "aplint",
+  "publisher": "mcarvin8",
+  "description": "Fast Salesforce linting with live diagnostics and safe fixes for Apex, Flow metadata and project files.",
+  "author": "Matt Carvin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcarvin8/aplint-vscode.git"
+  },
+  "homepage": "https://mcarvin8.github.io/aplint/",
+  "bugs": {
+    "url": "https://github.com/mcarvin8/aplint-vscode/issues"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "salesforce",
+    "apex",
+    "flow",
+    "sfdx",
+    "aplint"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aplint.restart",
+        "title": "Restart Language Server",
+        "category": "aplint"
+      },
+      {
+        "command": "aplint.showOutput",
+        "title": "Show Output",
+        "category": "aplint"
+      }
+    ],
+    "configuration": {
+      "title": "aplint",
+      "properties": {
+        "aplint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Lint supported files as you edit."
+        },
+        "aplint.serverPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Absolute path to a native aplint executable. Leave empty for the bundled server."
+        },
+        "aplint.additionalFilePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra file globs for Regex rules, such as **/*.js. Apex, triggers and Flow metadata are always included."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node esbuild.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run --coverage",
+    "server": "node scripts/server.mjs",
+    "package": "node scripts/package.mjs",
+    "vscode:prepublish": "npm run build",
+    "prepare": "husky",
+    "test:host": "node scripts/host.mjs"
+  },
+  "dependencies": {
+    "vscode-languageclient": "12.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@types/node": "26.6.12",
+    "@types/vscode": "1.100.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "adm-zip": "0.6.1",
+    "esbuild": "0.28.2",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "type": "commonjs"
+}

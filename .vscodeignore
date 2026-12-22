@@ -1,0 +1,6 @@
+**
+!dist/extension.js
+!bin/aplint*
+!README.md
+!LICENSE.md
+!package.json

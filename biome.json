@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["src/**", "test/**", "scripts/**", "*.mjs", "package.json", "biome.json"] },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } }
+}
