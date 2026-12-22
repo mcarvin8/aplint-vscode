@@ -1,6 +1,6 @@
 {
   "name": "aplint-vscode",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "displayName": "aplint",
   "publisher": "mcarvin8",
   "description": "Fast Salesforce linting with live diagnostics and safe fixes for Apex, Flow metadata and project files.",
