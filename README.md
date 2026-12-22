@@ -1,12 +1,36 @@
 # aplint for VS Code
 
-See Salesforce lint findings as you type and apply safe fixes without leaving the editor. The extension includes the [aplint](https://github.com/mcarvin8/aplint) 0.10.1 language server. No Salesforce CLI, org connection, Java or separate aplint install is required.
+[![VS Code](https://img.shields.io/badge/VS%20Code-1.100%2B-007ACC)](https://marketplace.visualstudio.com/items?itemName=mcarvin8.aplint-vscode)
+[![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
+[![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
 
-## Get started
+A fast Salesforce linter for VS Code. Check Apex, Flow metadata and project text files as you type. Apply safe fixes without leaving the editor.
 
-Install the VSIX for your extension host using **Extensions: Install from VSIX...**. In a trusted workspace, open an Apex class, trigger or Flow metadata file. Findings appear in the editor and Problems panel.
+The extension bundles the native [aplint](https://github.com/mcarvin8/aplint) language server. No Salesforce CLI, authenticated org, Java, Python or separate aplint installation is required.
 
-Try opening a class with `@istest`. Use **Quick Fix** on the annotation to change it to `@IsTest`. Review the edit and save when ready. To apply [eligible fixes](https://github.com/mcarvin8/aplint/blob/main/docs/autofix.md) on explicit saves, add this to your VS Code settings.
+[Website](https://mcarvin8.github.io/aplint/) · [Rule catalog](https://mcarvin8.github.io/aplint/rules/) · [Benchmarks](https://mcarvin8.github.io/aplint/benchmarks/) · [Sandbox](https://github.com/mcarvin8/aplint-sandbox)
+
+## Install
+
+Install [aplint from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mcarvin8.aplint-vscode) or run this command in a terminal.
+
+```sh
+code --install-extension mcarvin8.aplint-vscode
+```
+
+For offline installation, download a [VSIX](https://github.com/mcarvin8/aplint-vscode/releases/latest) and run **Extensions: Install from VSIX...**. Choose the OS and processor of the extension host, including when working remotely. Packages cover Windows, macOS, Linux and Alpine on x64 and ARM64.
+
+## Quick start
+
+1. Open a trusted Salesforce workspace and an Apex class, trigger or `.flow-meta.xml` file.
+2. Open the **Problems** panel to see findings for the file, including unsaved changes.
+3. Try changing an Apex test annotation to `@istest`. Use **Quick Fix** on AL212 to restore `@IsTest`.
+
+To try all three file types and a custom Regex rule, open [aplint-sandbox](https://github.com/mcarvin8/aplint-sandbox). Its four sample files contain seven intentional findings.
+
+### Apply safe fixes on save
+
+Add this to VS Code's `settings.json` to apply [eligible fixes](https://mcarvin8.github.io/aplint/rules/#fixable) when you explicitly save a file.
 
 ```json
 {
@@ -16,24 +40,33 @@ Try opening a class with `@istest`. Use **Quick Fix** on the annotation to chang
 }
 ```
 
-## Configuration
+## Configure project rules
 
-Each workspace folder starts a server when you open a matching file. The server reads [aplint.toml](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) from the folder or its ancestors. Editing a project configuration restarts the server. Use **aplint: Restart Language Server** after changing a parent configuration outside the workspace.
+Use the same [aplint.toml](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) as the CLI to select rules, override severity, exclude files and define custom Regex checks.
 
-| Setting | Default | Purpose |
+Each workspace folder starts its own server when you open a matching file. The server reads the nearest configuration from that folder or its ancestors. Changes inside the workspace restart the server automatically. For changes to a parent configuration outside the workspace, run **aplint: Restart Language Server**.
+
+| VS Code setting | Default | Purpose |
 | --- | --- | --- |
 | `aplint.enable` | `true` | Enable live linting |
-| `aplint.serverPath` | Empty | Machine-level absolute path to a compatible aplint binary |
-| `aplint.additionalFilePatterns` | `[]` | Extra file globs for Regex checks, for example `["**/*.js", "**/*.cls-meta.xml"]` |
+| `aplint.serverPath` | Empty | Override the bundled server with an absolute executable path in machine settings |
+| `aplint.additionalFilePatterns` | `[]` | Include additional files in Regex checks, such as `["**/*.js", "**/*.cls-meta.xml"]` |
 
-Use **aplint: Show Output** to inspect server startup and configuration errors. Only local file URIs on the extension host are supported. In a remote workspace, use the package for the remote OS and processor. Run `aplint check .` separately for project-wide Apex and Flow analysis.
+Run **aplint: Show Output** to inspect startup and configuration errors.
 
-## Development
+## Project-wide checks
 
-Use Node 24 and an authenticated GitHub CLI. Run `npm ci`, then `npm run server` to fetch and verify the native server. Press F5 to debug.
+The editor checks open files individually and supports file URIs on the extension host. For Apex references across files and Flow analysis across subflows, run `aplint check .` from your project root with the [native CLI](https://github.com/mcarvin8/aplint#installation) or [Node.js CLI](https://github.com/mcarvin8/aplint-node#install).
 
-- `npm run lint`, `npm run build` and `npm test` check the client and core settings.
-- `npm run test:host` runs the built extension against the native server in a temporary workspace.
-- `npm run package` builds a platform-specific VSIX. Pass a target such as `npm run package -- linux-x64` to cross-package.
+## Documentation
 
-Release Please manages versions. Releases attach packages for Windows, macOS, Linux and Alpine on x64 and ARM64. When Release Please creates a release, the workflow automatically publishes all eight packages to the VS Code Marketplace using OIDC.
+| Guide | Topics |
+| --- | --- |
+| [Configuration](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) | Rule options, severity, custom Regex rules and suppressions |
+| [Safe autofixes](https://github.com/mcarvin8/aplint/blob/main/docs/autofix.md) | Supported edits and safety checks |
+| [Language server](https://github.com/mcarvin8/aplint/blob/main/docs/lsp.md) | Diagnostics, code actions and analysis scope |
+| [Development](https://github.com/mcarvin8/aplint-vscode/blob/main/docs/development.md) | Build, test, package and release the extension |
+
+## License
+
+[MIT](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
