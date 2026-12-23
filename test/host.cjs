@@ -44,5 +44,32 @@ exports.run = async () => {
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await vscode.commands.executeCommand('aplint.restart');
   await waitFor(issue, 'AL212 after restart');
+  const service = vscode.Uri.joinPath(root, 'Service.cls');
+  const caller = vscode.Uri.joinPath(root, 'Caller.cls');
+  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(service), { preview: false });
+  const unused = () => vscode.languages.getDiagnostics(service).find((d) => d.code === 'AL310')?.message;
+  const config = vscode.workspace.getConfiguration('aplint', root);
+  assert.equal(config.get('projectAnalysis'), false);
+  await config.update('projectAnalysis', true, vscode.ConfigurationTarget.Workspace);
+  await waitFor(() => unused()?.includes("'other'"), 'workspace reference from closed Caller.cls');
+
+  // A disk change to a closed caller must refresh the still-open service.
+  const source = 'class Caller { void go(){ Service.other(); } }';
+  await vscode.workspace.fs.writeFile(caller, Buffer.from(source));
+  await waitFor(() => unused()?.includes("'run'"), 'watched caller change');
+
+  const callerDoc = await vscode.workspace.openTextDocument(caller);
+  await vscode.window.showTextDocument(callerDoc);
+  const edit = new vscode.WorkspaceEdit();
+  edit.replace(caller, callerDoc.lineAt(0).range, source.replace('other', 'run'));
+  assert.ok(await vscode.workspace.applyEdit(edit));
+  await waitFor(() => unused()?.includes("'other'"), 'unsaved caller change');
+  assert.ok(callerDoc.isDirty);
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(() => unused()?.includes("'run'"), 'reverted caller change');
+  await config.update('projectAnalysis', false, vscode.ConfigurationTarget.Workspace);
+  await vscode.commands.executeCommand('aplint.restart');
+  await waitFor(issue, 'single-file mode after disabling project analysis');
+  assert.equal(unused(), undefined);
   console.log('aplint host test passed');
 };
