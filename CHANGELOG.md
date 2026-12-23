@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/mcarvin8/aplint-vscode/compare/v0.2.0...v0.2.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* bundle aplint 0.10.4 in the VS Code extension ([#11](https://github.com/mcarvin8/aplint-vscode/issues/11)) ([ad17ab3](https://github.com/mcarvin8/aplint-vscode/commit/ad17ab3db1933b0d1932c9d20ff9f4d021dd89f7))
+
 ## [0.2.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.1.2...v0.2.0) (2026-12-23)
 
 
