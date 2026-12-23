@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.1.2...v0.2.0) (2026-12-23)
+
+
+### Features
+
+* enable opt-in project analysis with aplint 0.10.3 ([#9](https://github.com/mcarvin8/aplint-vscode/issues/9)) ([24097b3](https://github.com/mcarvin8/aplint-vscode/commit/24097b33ac9fb370e0f8511cb969809b70eabcb9))
+
 ## [0.1.2](https://github.com/mcarvin8/aplint-vscode/compare/v0.1.1...v0.1.2) (2026-12-22)
 
 
