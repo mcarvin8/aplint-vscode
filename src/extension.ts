@@ -1,14 +1,13 @@
 import * as vscode from 'vscode';
-import type { LanguageClient } from 'vscode-languageclient/node';
 import { executable, patterns } from './core/settings';
 
-const clients = new Map<string, LanguageClient>();
+const clients = new Map<string, () => Promise<void>>();
 let pending = Promise.resolve();
 
 async function stop() {
   const running = [...clients.values()];
   clients.clear();
-  await Promise.allSettled(running.map((client) => client.dispose()));
+  await Promise.allSettled(running.map((dispose) => dispose()));
 }
 
 export function activate(context: vscode.ExtensionContext) {
@@ -34,13 +33,25 @@ export function activate(context: vscode.ExtensionContext) {
           if (clients.has(key)) continue;
           const command = executable(context.extensionPath, config.get('serverPath', ''));
           const { LanguageClient } = await import('vscode-languageclient/node');
+          const project =
+            folder && vscode.workspace.getConfiguration('aplint', folder.uri).get('projectAnalysis', false);
+          const files = project
+            ? vscode.workspace.createFileSystemWatcher(
+                new vscode.RelativePattern(folder, '**/*.{cls,trigger,flow-meta.xml}'),
+              )
+            : undefined;
           // Executable defaults to stdio. Explicit TransportKind.stdio appends an unsupported --stdio flag.
           const client = new LanguageClient(
             'aplint',
             'aplint',
-            { command, args: ['server'], options: { cwd: folder?.uri.fsPath } },
+            {
+              command,
+              args: project ? ['server', '--project'] : ['server'],
+              options: { cwd: folder?.uri.fsPath },
+            },
             {
               workspaceFolder: folder,
+              synchronize: { fileEvents: files },
               outputChannel: output,
               documentSelector: globs.map((pattern) => ({
                 scheme: 'file',
@@ -48,13 +59,19 @@ export function activate(context: vscode.ExtensionContext) {
               })),
             },
           );
-          clients.set(key, client);
+          const dispose = async () => {
+            files?.dispose();
+            await client.dispose();
+          };
+          clients.set(key, dispose);
           try {
             await client.start();
-            output.info(`Started aplint for ${folder?.name ?? 'loose files'}`);
+            output.info(
+              `Started aplint for ${folder?.name ?? 'loose files'}${project ? ' (project analysis)' : ''}`,
+            );
           } catch (error) {
             clients.delete(key);
-            await client.dispose();
+            await dispose();
             throw error;
           }
         }

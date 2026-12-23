@@ -49,6 +49,7 @@ Each workspace folder starts its own server when you open a matching file. The s
 | VS Code setting | Default | Purpose |
 | --- | --- | --- |
 | `aplint.enable` | `true` | Enable live linting |
+| `aplint.projectAnalysis` | `false` | Resolve Apex references and Flow subflows across files in this workspace folder |
 | `aplint.serverPath` | Empty | Override the bundled server with an absolute executable path in machine settings |
 | `aplint.additionalFilePatterns` | `[]` | Include additional files in Regex checks, such as `["**/*.js", "**/*.cls-meta.xml"]` |
 
@@ -56,7 +57,19 @@ Run **aplint: Show Output** to inspect startup and configuration errors.
 
 ## Project-wide checks
 
-The editor checks open files individually and supports file URIs on the extension host. For Apex references across files and Flow analysis across subflows, run `aplint check .` from your project root with the [native CLI](https://github.com/mcarvin8/aplint#installation) or [Node.js CLI](https://github.com/mcarvin8/aplint-node#install).
+By default, aplint checks each open file independently. To include references from other files, open the Salesforce project root in VS Code and enable **Aplint: Project Analysis** in Settings or add this to `.vscode/settings.json`.
+
+```json
+{
+  "aplint.projectAnalysis": true
+}
+```
+
+Each workspace folder has its own index. For example, editing a caller can update an `UnusedMethod` warning in another open class before you save. Project mode also resolves interface map keys and Flow subflows. Only open files receive diagnostics. Loose files keep single-file checks.
+
+VS Code forwards changes to Apex classes, triggers and Flow metadata on disk. Run **aplint: Restart Language Server** after changing `sfdx-project.json`, object metadata or Visualforce controllers. Indexing large projects takes more time and memory at startup. If you override the bundled server, use aplint 0.10.3 or newer for project mode.
+
+For a full report, run `aplint check .` from your project root with the [native CLI](https://github.com/mcarvin8/aplint#installation) or [Node.js CLI](https://github.com/mcarvin8/aplint-node#install).
 
 ## Documentation
 
