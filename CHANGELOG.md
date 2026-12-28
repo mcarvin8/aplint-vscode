@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.2.1...v0.3.0) (2026-12-28)
+
+
+### Features
+
+* bundle aplint 0.10.5 for custom Apex XPath diagnostics ([#13](https://github.com/mcarvin8/aplint-vscode/issues/13)) ([d5e23c4](https://github.com/mcarvin8/aplint-vscode/commit/d5e23c4655fdfb9fcef6b5afdff57f37c0cb1030))
+
 ## [0.2.1](https://github.com/mcarvin8/aplint-vscode/compare/v0.2.0...v0.2.1) (2026-12-23)
 
 
