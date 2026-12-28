@@ -28,6 +28,19 @@ For offline installation, download a [VSIX](https://github.com/mcarvin8/aplint-v
 
 To try all three file types and a custom Regex rule, open [aplint-sandbox](https://github.com/mcarvin8/aplint-sandbox). Its four sample files contain seven intentional findings.
 
+### Custom Apex XPath rules
+
+Add a rule to your workspace's `aplint.toml` to flag calls to `System.debug` in the Problems panel, including unsaved edits.
+
+```toml
+[[xpath]]
+name = "NoDebug"
+expression = "//MethodCallExpression[lower-case(@FullMethodName) = 'system.debug']"
+message = "Remove debug logging"
+```
+
+If you have an explicit `select` list, include `NoDebug` or `xpath`. The bundled server runs the [supported XPath subset](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md#custom-apex-xpath-rules) without Java or PMD. To import existing rules with the CLI, see [PMD migration](https://github.com/mcarvin8/aplint/blob/main/docs/migration.md#custom-pmd-xpath-rules).
+
 ### Apply safe fixes on save
 
 Add this to VS Code's `settings.json` to apply [eligible fixes](https://mcarvin8.github.io/aplint/rules/#fixable) when you explicitly save a file.
@@ -42,7 +55,7 @@ Add this to VS Code's `settings.json` to apply [eligible fixes](https://mcarvin8
 
 ## Configure project rules
 
-Use the same [aplint.toml](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) as the CLI to select rules, override severity, exclude files and define custom Regex checks.
+Use the same [aplint.toml](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) as the CLI to select rules, override severity, exclude files and define custom Regex and Apex XPath checks.
 
 Each workspace folder starts its own server when you open a matching file. The server reads the nearest configuration from that folder or its ancestors. Changes inside the workspace restart the server automatically. For changes to a parent configuration outside the workspace, run **aplint: Restart Language Server**.
 
@@ -75,7 +88,7 @@ For a full report, run `aplint check .` from your project root with the [native 
 
 | Guide | Topics |
 | --- | --- |
-| [Configuration](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) | Rule options, severity, custom Regex rules and suppressions |
+| [Configuration](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md) | Rule options, severity, custom Regex and XPath rules, and suppressions |
 | [Safe autofixes](https://github.com/mcarvin8/aplint/blob/main/docs/autofix.md) | Supported edits and safety checks |
 | [Language server](https://github.com/mcarvin8/aplint/blob/main/docs/lsp.md) | Diagnostics, code actions and analysis scope |
 | [Development](https://github.com/mcarvin8/aplint-vscode/blob/main/docs/development.md) | Build, test, package and release the extension |

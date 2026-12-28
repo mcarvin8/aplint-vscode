@@ -44,6 +44,16 @@ exports.run = async () => {
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await vscode.commands.executeCommand('aplint.restart');
   await waitFor(issue, 'AL212 after restart');
+  const debugIssue = () =>
+    vscode.languages.getDiagnostics(uri).find((d) => d.source === 'aplint' && d.code === 'NoDebug');
+  const debugEdit = new vscode.WorkspaceEdit();
+  debugEdit.insert(uri, doc.positionAt(doc.getText().lastIndexOf('}')), 'void run(){ System.debug(1); }');
+  assert.ok(await vscode.workspace.applyEdit(debugEdit));
+  assert.ok(doc.isDirty);
+  assert.equal((await waitFor(debugIssue, 'custom XPath diagnostic')).message, 'Remove debug logging');
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(() => issue() && !debugIssue(), 'XPath diagnostic cleared after revert');
+
   const service = vscode.Uri.joinPath(root, 'Service.cls');
   const caller = vscode.Uri.joinPath(root, 'Caller.cls');
   await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(service), { preview: false });
