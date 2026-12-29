@@ -16,6 +16,21 @@ exports.run = async () => {
   assert.ok(extension);
   await extension.activate();
   const root = vscode.workspace.workspaceFolders[0].uri;
+  // Open the bundle first so an Apex document cannot hide an activation bug.
+  const panel = vscode.Uri.joinPath(root, 'force-app', 'main', 'default', 'lwc', 'panel', 'panel.js');
+  const js = await vscode.workspace.openTextDocument(panel);
+  await vscode.window.showTextDocument(js);
+  const wireIssue = () =>
+    vscode.languages.getDiagnostics(panel).find((d) => d.source === 'aplint' && d.code === 'LP031');
+  await waitFor(wireIssue, 'automatic LWC diagnostics');
+  const change = new vscode.WorkspaceEdit();
+  change.replace(panel, js.lineAt(0).range, "import { wire } from 'lwc';");
+  assert.ok(await vscode.workspace.applyEdit(change));
+  await waitFor(() => !wireIssue(), 'LWC diagnostic to clear after an unsaved edit');
+  assert.ok(js.isDirty);
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(wireIssue, 'LWC diagnostic after revert');
+
   const uri = vscode.Uri.joinPath(root, 'Example.cls');
   const doc = await vscode.workspace.openTextDocument(uri);
   await vscode.window.showTextDocument(doc);

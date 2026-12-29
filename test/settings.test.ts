@@ -13,10 +13,11 @@ describe('server selection', () => {
     expect(() => executable('root', 'tools/aplint')).toThrow('absolute');
   });
   it('merges extra glob patterns without duplicates', () => {
-    expect(patterns(['**/*.cls', ' **/*.js ', ' '])).toEqual([
+    expect(patterns(['**/*.cls', '**/lwc/*/*.js', ' **/*.js ', ' '])).toEqual([
       '**/*.cls',
       '**/*.trigger',
       '**/*.flow-meta.xml',
+      '**/lwc/*/*.js',
       '**/*.js',
     ]);
   });

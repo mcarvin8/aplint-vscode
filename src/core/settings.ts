@@ -13,6 +13,7 @@ export function patterns(extra: string[]): string[] {
       '**/*.cls',
       '**/*.trigger',
       '**/*.flow-meta.xml',
+      '**/lwc/*/*.js',
       ...extra.map((s) => s.trim()).filter(Boolean),
     ]),
   ];
