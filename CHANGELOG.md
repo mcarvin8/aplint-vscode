@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.3.0...v0.4.0) (2026-12-29)
+
+
+### Features
+
+* bundle aplint 0.11.0 and enable LWC JavaScript diagnostics ([#15](https://github.com/mcarvin8/aplint-vscode/issues/15)) ([7f78ad5](https://github.com/mcarvin8/aplint-vscode/commit/7f78ad5e2b5718380835d8d9e74fe0663bf87514))
+
 ## [0.3.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.2.1...v0.3.0) (2026-12-28)
 
 
