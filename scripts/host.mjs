@@ -1,14 +1,17 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { runTests } from '@vscode/test-electron';
 
 const folder = mkdtempSync(join(tmpdir(), 'aplint-test-'));
 try {
+  const bundle = join(folder, 'force-app', 'main', 'default', 'lwc', 'panel');
+  mkdirSync(bundle, { recursive: true });
+  writeFileSync(join(bundle, 'panel.js'), "import 'wire-service';");
   writeFileSync(join(folder, 'Example.cls'), '@istest class Example {}');
   writeFileSync(
     join(folder, 'aplint.toml'),
-    `select=['AL212','AL310','xpath']
+    `select=['AL212','AL310','xpath','lwc']
 [[xpath]]
 name='NoDebug'
 expression="//MethodCallExpression[lower-case(@FullMethodName) = 'system.debug']"

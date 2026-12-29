@@ -4,7 +4,7 @@
 [![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
 
-A fast Salesforce linter for VS Code. Check Apex, Flow metadata and project text files as you type. Apply safe fixes without leaving the editor.
+A fast Salesforce linter for VS Code. Check Apex, Flow metadata, LWC JavaScript and project text files as you type. Apply safe fixes without leaving the editor.
 
 The extension bundles the native [aplint](https://github.com/mcarvin8/aplint) language server. No Salesforce CLI, authenticated org, Java, Python or separate aplint installation is required.
 
@@ -22,11 +22,23 @@ For offline installation, download a [VSIX](https://github.com/mcarvin8/aplint-v
 
 ## Quick start
 
-1. Open a trusted Salesforce workspace and an Apex class, trigger or `.flow-meta.xml` file.
+1. Open a trusted Salesforce workspace and an Apex class, trigger, `.flow-meta.xml` file or LWC JavaScript module.
 2. Open the **Problems** panel to see findings for the file, including unsaved changes.
 3. Try changing an Apex test annotation to `@istest`. Use **Quick Fix** on AL212 to restore `@IsTest`.
 
-To try all three file types and a custom Regex rule, open [aplint-sandbox](https://github.com/mcarvin8/aplint-sandbox). Its four sample files contain seven intentional findings.
+Try the [aplint sandbox](https://github.com/mcarvin8/aplint-sandbox) for sample findings.
+
+### Lightning Web Components
+
+Open a JavaScript file directly inside `lwc/<bundle>/`, such as
+`force-app/main/default/lwc/panel/panel.js`. The bundled server checks imports, DOM access,
+decorators, wire adapters and Apex calls automatically. No ESLint installation or extra file
+patterns are needed. Nested Jest files, Aura scripts and TypeScript are outside these checks.
+
+For example, type `import 'wire-service';` to see LP031. Replace it with
+`import { wire } from 'lwc';` to clear the warning before saving.
+See the [33 LWC rules](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#lwc-javascript).
+If you override `aplint.serverPath`, use aplint 0.11.0 or newer for LWC support.
 
 ### Custom Apex XPath rules
 
