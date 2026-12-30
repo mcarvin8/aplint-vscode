@@ -37,6 +37,20 @@ exports.run = async () => {
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await waitFor(wireIssue, 'LWC diagnostic after revert');
 
+  const card = vscode.Uri.joinPath(root, 'force-app', 'main', 'default', 'aura', 'Card', 'CardController.js');
+  const controller = await vscode.workspace.openTextDocument(card);
+  await vscode.window.showTextDocument(controller);
+  const auraIssue = () =>
+    vscode.languages.getDiagnostics(card).find((d) => d.source === 'aplint' && d.code === 'AU003');
+  await waitFor(auraIssue, 'Aura controller diagnostics');
+  const auraEdit = new vscode.WorkspaceEdit();
+  auraEdit.replace(card, controller.lineAt(0).range, "$A.getEvt('markup://c:Ready');");
+  assert.ok(await vscode.workspace.applyEdit(auraEdit));
+  await waitFor(() => !auraIssue(), 'Aura diagnostic to clear before saving');
+  assert.ok(controller.isDirty);
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(auraIssue, 'Aura diagnostic after revert');
+
   const uri = vscode.Uri.joinPath(root, 'Example.cls');
   const doc = await vscode.workspace.openTextDocument(uri);
   await vscode.window.showTextDocument(doc);
