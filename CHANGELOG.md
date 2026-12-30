@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/mcarvin8/aplint-vscode/compare/v0.7.0...v0.7.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* bundle aplint 0.13.2 ([#23](https://github.com/mcarvin8/aplint-vscode/issues/23)) ([2c79f50](https://github.com/mcarvin8/aplint-vscode/commit/2c79f50fbcf744214918bfe70c98a3a5156e8ba1))
+
 ## [0.7.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.6.0...v0.7.0) (2026-12-30)
 
 
