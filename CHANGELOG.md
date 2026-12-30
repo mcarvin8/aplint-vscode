@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.4.0...v0.5.0) (2026-12-30)
+
+
+### Features
+
+* bundle aplint 0.12.0 with all 48 LWC rules ([#17](https://github.com/mcarvin8/aplint-vscode/issues/17)) ([f70073a](https://github.com/mcarvin8/aplint-vscode/commit/f70073aaf5b29a83283a74662964cb5bce5ad6f7))
+
 ## [0.4.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.3.0...v0.4.0) (2026-12-29)
 
 
