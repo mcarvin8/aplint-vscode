@@ -1,10 +1,17 @@
-# aplint for VS Code
+<br />
+<div align="center">  
+  <img src="https://github.com/mcarvin8/aplint-vscode/blob/main/images/icon.png" width="128" alt="SGD logo">
+  <h1 align="center">APLint for VS Code </h1>
+
+  <p align="center">
+    A fast Salesforce linter written in Rust for VS code. <br /> <br /> Check Apex, Flows, Aura JavaScript, LWC JavaScript and TypeScript, and project text files as you type. Apply safe fixes without leaving the editor.
+    
+  </p>
+</div>
 
 [![VS Code Marketplace](https://img.shields.io/github/v/release/mcarvin8/aplint-vscode?label=VS%20Code)](https://marketplace.visualstudio.com/items?itemName=mcarvin8.aplint-vscode)
 [![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
-
-A fast Salesforce linter for VS Code. Check Apex, Flow metadata, Aura JavaScript, LWC JavaScript and TypeScript, and project text files as you type. Apply safe fixes without leaving the editor.
 
 The extension bundles the native [aplint](https://github.com/mcarvin8/aplint) language server. No Salesforce CLI, authenticated org, Java, Python or separate aplint installation is required.
 
