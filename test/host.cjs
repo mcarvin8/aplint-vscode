@@ -37,6 +37,20 @@ exports.run = async () => {
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await waitFor(wireIssue, 'LWC diagnostic after revert');
 
+  const typed = vscode.Uri.joinPath(root, 'force-app', 'main', 'default', 'lwc', 'panel', 'helper.ts');
+  const helper = await vscode.workspace.openTextDocument(typed);
+  await vscode.window.showTextDocument(helper);
+  const apexCall = () =>
+    vscode.languages.getDiagnostics(typed).find((d) => d.source === 'aplint' && d.code === 'LT004');
+  await waitFor(apexCall, 'automatic TypeScript LWC diagnostics');
+  const typedEdit = new vscode.WorkspaceEdit();
+  typedEdit.replace(typed, helper.lineAt(1).range, "export function run(): void { find({ term: 'Acme' }); }");
+  assert.ok(await vscode.workspace.applyEdit(typedEdit));
+  await waitFor(() => !apexCall(), 'TypeScript diagnostic to clear before saving');
+  assert.ok(helper.isDirty);
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(apexCall, 'TypeScript diagnostic after revert');
+
   const card = vscode.Uri.joinPath(root, 'force-app', 'main', 'default', 'aura', 'Card', 'CardController.js');
   const controller = await vscode.workspace.openTextDocument(card);
   await vscode.window.showTextDocument(controller);

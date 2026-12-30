@@ -4,7 +4,7 @@
 [![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
 
-A fast Salesforce linter for VS Code. Check Apex, Flow metadata, Aura and LWC JavaScript and project text files as you type. Apply safe fixes without leaving the editor.
+A fast Salesforce linter for VS Code. Check Apex, Flow metadata, Aura JavaScript, LWC JavaScript and TypeScript, and project text files as you type. Apply safe fixes without leaving the editor.
 
 The extension bundles the native [aplint](https://github.com/mcarvin8/aplint) language server. No Salesforce CLI, authenticated org, Java, Python or separate aplint installation is required.
 
@@ -22,7 +22,7 @@ For offline installation, download a [VSIX](https://github.com/mcarvin8/aplint-v
 
 ## Quick start
 
-1. Open a trusted Salesforce workspace and one supported file, such as an Apex class, trigger, `.flow-meta.xml` file, Aura controller or LWC JavaScript module.
+1. Open a trusted Salesforce workspace and a supported file, such as an Apex class, trigger, Flow, Aura controller or LWC module (`.js` or `.ts`).
 2. Open the **Problems** panel to see findings for the file, including unsaved changes.
 3. Try changing an Apex test annotation to `@istest`. Use **Quick Fix** on AL212 to restore `@IsTest`.
 
@@ -41,16 +41,17 @@ selectors in `aplint.toml` to enable three additional checks. If you override
 
 ### Lightning Web Components
 
-Open a JavaScript file directly inside `lwc/<bundle>/`, such as
-`force-app/main/default/lwc/panel/panel.js`. The bundled server checks imports, DOM access,
+Open a JavaScript or TypeScript file directly inside `lwc/<bundle>/`, such as
+`force-app/main/default/lwc/panel/panel.ts`. The bundled server checks imports, DOM access,
 decorators, wire adapters, Apex calls, component lifecycle and deprecated APIs.
-No ESLint installation or extra file
-patterns are needed. Nested Jest files, Aura scripts and TypeScript are outside these checks.
+No ESLint, `tsconfig.json` or extra file patterns are needed. The server parses
+TypeScript without inferring types. LWC checks skip declarations (`.d.ts`), TSX,
+nested Jest files and Aura scripts.
 
 For example, type `import 'wire-service';` to see LP031. Replace it with
 `import { wire } from 'lwc';` to clear the warning before saving.
-See the [48 LWC rules](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#lwc-javascript).
-If you override `aplint.serverPath`, use aplint 0.12.0 or newer for all 48 checks.
+See the [48 LWC rules](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#lwc-javascript-and-typescript).
+If you override `aplint.serverPath`, use aplint 0.13.1 or newer for TypeScript.
 
 ### Custom Apex XPath rules
 

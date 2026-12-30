@@ -18,6 +18,7 @@ describe('server selection', () => {
       '**/*.trigger',
       '**/*.flow-meta.xml',
       '**/lwc/*/*.js',
+      '**/lwc/*/*.ts',
       '**/aura/*/*{Controller,Helper,Renderer}.js',
       '**/*.js',
     ]);
