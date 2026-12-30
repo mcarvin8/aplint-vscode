@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.5.0...v0.6.0) (2026-12-30)
+
+
+### Features
+
+* bundle aplint 0.13.0 and enable Aura JavaScript diagnostics ([#19](https://github.com/mcarvin8/aplint-vscode/issues/19)) ([2ee4974](https://github.com/mcarvin8/aplint-vscode/commit/2ee49743ed76ce7198a9bf0551b392f14033cf90))
+
 ## [0.5.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.4.0...v0.5.0) (2026-12-30)
 
 
