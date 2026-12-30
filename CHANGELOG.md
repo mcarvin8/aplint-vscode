@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.6.0...v0.7.0) (2026-12-30)
+
+
+### Features
+
+* bundle aplint 0.13.1 and enable LWC TypeScript diagnostics ([#21](https://github.com/mcarvin8/aplint-vscode/issues/21)) ([55d56ea](https://github.com/mcarvin8/aplint-vscode/commit/55d56ea91d4179bf12dd451caa254a55a51d7afb))
+
 ## [0.6.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.5.0...v0.6.0) (2026-12-30)
 
 

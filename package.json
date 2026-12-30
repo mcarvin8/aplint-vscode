@@ -1,6 +1,6 @@
 {
   "name": "aplint-vscode",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "displayName": "aplint - Salesforce Linter",
   "publisher": "mcarvin8",
   "description": "Fast Salesforce linting with live diagnostics for Apex, Flow, Aura scripts, LWC JavaScript and TypeScript, and project files. Includes safe fixes for supported rules.",
