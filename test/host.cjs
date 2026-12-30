@@ -23,10 +23,16 @@ exports.run = async () => {
   const wireIssue = () =>
     vscode.languages.getDiagnostics(panel).find((d) => d.source === 'aplint' && d.code === 'LP031');
   await waitFor(wireIssue, 'automatic LWC diagnostics');
+  const eventIssue = () =>
+    vscode.languages.getDiagnostics(panel).find((d) => d.source === 'aplint' && d.code === 'LW019');
+  const event = new vscode.WorkspaceEdit();
+  event.replace(panel, js.lineAt(0).range, "new Event('change');");
+  assert.ok(await vscode.workspace.applyEdit(event));
+  await waitFor(() => eventIssue() && !wireIssue(), 'LW019 on an unsaved edit');
   const change = new vscode.WorkspaceEdit();
   change.replace(panel, js.lineAt(0).range, "import { wire } from 'lwc';");
   assert.ok(await vscode.workspace.applyEdit(change));
-  await waitFor(() => !wireIssue(), 'LWC diagnostic to clear after an unsaved edit');
+  await waitFor(() => !eventIssue() && !wireIssue(), 'LWC diagnostic to clear after an unsaved edit');
   assert.ok(js.isDirty);
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await waitFor(wireIssue, 'LWC diagnostic after revert');
