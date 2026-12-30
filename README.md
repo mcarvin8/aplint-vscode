@@ -32,13 +32,14 @@ Try the [aplint sandbox](https://github.com/mcarvin8/aplint-sandbox) for sample 
 
 Open a JavaScript file directly inside `lwc/<bundle>/`, such as
 `force-app/main/default/lwc/panel/panel.js`. The bundled server checks imports, DOM access,
-decorators, wire adapters and Apex calls automatically. No ESLint installation or extra file
+decorators, wire adapters, Apex calls, component lifecycle and deprecated APIs.
+No ESLint installation or extra file
 patterns are needed. Nested Jest files, Aura scripts and TypeScript are outside these checks.
 
 For example, type `import 'wire-service';` to see LP031. Replace it with
 `import { wire } from 'lwc';` to clear the warning before saving.
-See the [33 LWC rules](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#lwc-javascript).
-If you override `aplint.serverPath`, use aplint 0.11.0 or newer for LWC support.
+See the [48 LWC rules](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#lwc-javascript).
+If you override `aplint.serverPath`, use aplint 0.12.0 or newer for all 48 checks.
 
 ### Custom Apex XPath rules
 
