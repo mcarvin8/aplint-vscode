@@ -11,6 +11,10 @@ try {
   const bundle = join(folder, 'force-app', 'main', 'default', 'lwc', 'panel');
   mkdirSync(bundle, { recursive: true });
   writeFileSync(join(bundle, 'panel.js'), "import 'wire-service';");
+  writeFileSync(
+    join(bundle, 'helper.ts'),
+    "import find from '@salesforce/apex/Search.find';\nexport function run(): void { find('Acme'); }",
+  );
   writeFileSync(join(folder, 'Example.cls'), '@istest class Example {}');
   writeFileSync(
     join(folder, 'aplint.toml'),

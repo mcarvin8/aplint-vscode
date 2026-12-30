@@ -3,7 +3,7 @@
   "version": "0.6.0",
   "displayName": "aplint - Salesforce Linter",
   "publisher": "mcarvin8",
-  "description": "Fast Salesforce linting with live diagnostics for Apex, Flow, Aura and LWC JavaScript and project files. Includes safe fixes for supported rules.",
+  "description": "Fast Salesforce linting with live diagnostics for Apex, Flow, Aura scripts, LWC JavaScript and TypeScript, and project files. Includes safe fixes for supported rules.",
   "author": "Matt Carvin",
   "license": "MIT",
   "repository": {
@@ -83,7 +83,7 @@
             "type": "string"
           },
           "default": [],
-          "description": "Extra file globs for Regex rules, such as **/*.js. Apex classes, triggers, Flow metadata, Aura and LWC JavaScript are included by default."
+          "description": "Extra file globs for Regex rules, such as **/*.js. Apex classes, triggers, Flow metadata, Aura scripts and LWC JavaScript and TypeScript modules are included by default."
         }
       }
     }

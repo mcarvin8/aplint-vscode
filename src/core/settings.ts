@@ -14,6 +14,7 @@ export function patterns(extra: string[]): string[] {
       '**/*.trigger',
       '**/*.flow-meta.xml',
       '**/lwc/*/*.js',
+      '**/lwc/*/*.ts',
       '**/aura/*/*{Controller,Helper,Renderer}.js',
       ...extra.map((s) => s.trim()).filter(Boolean),
     ]),
