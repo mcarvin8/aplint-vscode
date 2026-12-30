@@ -4,7 +4,7 @@
 [![CI](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/mcarvin8/aplint-vscode/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/mcarvin8/aplint-vscode)](https://github.com/mcarvin8/aplint-vscode/blob/main/LICENSE.md)
 
-A fast Salesforce linter for VS Code. Check Apex, Flow metadata, LWC JavaScript and project text files as you type. Apply safe fixes without leaving the editor.
+A fast Salesforce linter for VS Code. Check Apex, Flow metadata, Aura and LWC JavaScript and project text files as you type. Apply safe fixes without leaving the editor.
 
 The extension bundles the native [aplint](https://github.com/mcarvin8/aplint) language server. No Salesforce CLI, authenticated org, Java, Python or separate aplint installation is required.
 
@@ -22,11 +22,22 @@ For offline installation, download a [VSIX](https://github.com/mcarvin8/aplint-v
 
 ## Quick start
 
-1. Open a trusted Salesforce workspace and an Apex class, trigger, `.flow-meta.xml` file or LWC JavaScript module.
+1. Open a trusted Salesforce workspace and one supported file, such as an Apex class, trigger, `.flow-meta.xml` file, Aura controller or LWC JavaScript module.
 2. Open the **Problems** panel to see findings for the file, including unsaved changes.
 3. Try changing an Apex test annotation to `@istest`. Use **Quick Fix** on AL212 to restore `@IsTest`.
 
 Try the [aplint sandbox](https://github.com/mcarvin8/aplint-sandbox) for sample findings.
+
+### Aura JavaScript
+
+Open a controller, helper or renderer such as `aura/Card/CardController.js`.
+The bundled server runs [five Aura checks](https://github.com/mcarvin8/aplint/blob/main/docs/rules.md#aura-javascript)
+by default. For example, replace `$A.getEvt('c:Ready')` with
+`$A.getEvt('markup://c:Ready')` to clear AU003 before saving.
+
+For Lightning Locker projects, include `"locker"` alongside `"aura"` and your other
+selectors in `aplint.toml` to enable three additional checks. If you override
+`aplint.serverPath`, use aplint 0.13.0 or newer for Aura.
 
 ### Lightning Web Components
 

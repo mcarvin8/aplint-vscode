@@ -5,13 +5,16 @@ import { runTests } from '@vscode/test-electron';
 
 const folder = mkdtempSync(join(tmpdir(), 'aplint-test-'));
 try {
+  const aura = join(folder, 'force-app', 'main', 'default', 'aura', 'Card');
+  mkdirSync(aura, { recursive: true });
+  writeFileSync(join(aura, 'CardController.js'), "$A.getEvt('c:Ready');");
   const bundle = join(folder, 'force-app', 'main', 'default', 'lwc', 'panel');
   mkdirSync(bundle, { recursive: true });
   writeFileSync(join(bundle, 'panel.js'), "import 'wire-service';");
   writeFileSync(join(folder, 'Example.cls'), '@istest class Example {}');
   writeFileSync(
     join(folder, 'aplint.toml'),
-    `select=['AL212','AL310','xpath','lwc']
+    `select=['AL212','AL310','xpath','lwc','aura']
 [[xpath]]
 name='NoDebug'
 expression="//MethodCallExpression[lower-case(@FullMethodName) = 'system.debug']"
