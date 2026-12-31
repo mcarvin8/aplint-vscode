@@ -116,6 +116,12 @@ VS Code forwards changes to Apex classes, triggers and Flow metadata on disk. Ru
 
 For a full report, run `aplint check .` from your project root with the [native CLI](https://github.com/mcarvin8/aplint#installation) or [Node.js CLI](https://github.com/mcarvin8/aplint-node#install).
 
+The ten [Salesforce metadata checks](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md#salesforce-metadata)
+run only in the CLI, even with project mode enabled. With aplint 0.14.0 or newer,
+enable only the metadata types your checkout contains in full under `[metadata]` in
+`aplint.toml`. Save your changes and run `aplint check force-app --select metadata`
+to check references on disk.
+
 ## Documentation
 
 | Guide | Topics |
