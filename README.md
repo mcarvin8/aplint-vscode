@@ -4,7 +4,7 @@
   <h1 align="center">APLint for VS Code </h1>
 
   <p align="center">
-    A fast Salesforce linter written in Rust for VS code. <br /> <br /> Check Apex, Flows, Aura JavaScript, LWC JavaScript and TypeScript, and project text files as you type. Apply safe fixes without leaving the editor.
+    A fast Salesforce linter written in Rust for VS code. <br /> <br /> Check Apex, Flow, Aura, LWC, and project text files as you type. Apply safe fixes without leaving the editor.
     
   </p>
 </div>
