@@ -15,10 +15,18 @@ try {
     join(bundle, 'helper.ts'),
     "import find from '@salesforce/apex/Search.find';\nexport function run(): void { find('Acme'); }",
   );
+  writeFileSync(join(folder, 'sfdx-project.json'), JSON.stringify({ packageDirectories: [{ path: '.' }] }));
+  writeFileSync(join(folder, 'Search.cls'), 'public class Search {}');
+  writeFileSync(
+    join(folder, 'Team.permissionset-meta.xml'),
+    '<PermissionSet><classAccesses><apexClass>Absent</apexClass></classAccesses></PermissionSet>',
+  );
   writeFileSync(join(folder, 'Example.cls'), '@istest class Example {}');
   writeFileSync(
     join(folder, 'aplint.toml'),
-    `select=['AL212','AL310','xpath','lwc','aura']
+    `select=['AL212','AL310','xpath','lwc','aura','metadata']
+[metadata]
+complete-apex-classes=true
 [[xpath]]
 name='NoDebug'
 expression="//MethodCallExpression[lower-case(@FullMethodName) = 'system.debug']"

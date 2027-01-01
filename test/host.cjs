@@ -126,9 +126,37 @@ exports.run = async () => {
   assert.ok(callerDoc.isDirty);
   await vscode.commands.executeCommand('workbench.action.files.revert');
   await waitFor(() => unused()?.includes("'run'"), 'reverted caller change');
+  const permission = vscode.Uri.joinPath(root, 'Team.permissionset-meta.xml');
+  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(permission), {
+    preview: false,
+  });
+  const missingClass = () => vscode.languages.getDiagnostics(permission).some((d) => d.code === 'MD001');
+  await waitFor(missingClass, 'permission set class check');
+  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(typed), { preview: false });
+  const missingMethod = () => vscode.languages.getDiagnostics(typed).some((d) => d.code === 'MD007');
+  await waitFor(missingMethod, 'LWC import of missing Apex method');
+  const search = vscode.Uri.joinPath(root, 'Search.cls');
+  const searchDoc = await vscode.workspace.openTextDocument(search);
+  await vscode.window.showTextDocument(searchDoc);
+  const methodEdit = new vscode.WorkspaceEdit();
+  methodEdit.insert(
+    search,
+    searchDoc.positionAt(searchDoc.getText().lastIndexOf('}')),
+    '@AuraEnabled public static void find() {}',
+  );
+  assert.ok(await vscode.workspace.applyEdit(methodEdit));
+  await waitFor(() => !missingMethod(), 'unsaved Apex method clears the LWC warning');
+  assert.ok(searchDoc.isDirty);
+  await vscode.commands.executeCommand('workbench.action.files.revert');
+  await waitFor(missingMethod, 'LWC warning after reverting the method');
+
   await config.update('projectAnalysis', false, vscode.ConfigurationTarget.Workspace);
   await vscode.commands.executeCommand('aplint.restart');
   await waitFor(issue, 'single-file mode after disabling project analysis');
   assert.equal(unused(), undefined);
+  await waitFor(
+    () => !missingClass() && !missingMethod(),
+    'metadata diagnostics cleared in single-file mode',
+  );
   console.log('aplint host test passed');
 };

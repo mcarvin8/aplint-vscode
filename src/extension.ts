@@ -18,8 +18,15 @@ export function activate(context: vscode.ExtensionContext) {
         if (restart) await stop();
         const config = vscode.workspace.getConfiguration('aplint');
         if (!config.get('enable', true)) return;
-        const globs = patterns(config.get<string[]>('additionalFilePatterns', []));
+        const extra = config.get<string[]>('additionalFilePatterns', []);
         for (const document of vscode.workspace.textDocuments) {
+          const folder = vscode.workspace.getWorkspaceFolder(document.uri);
+          if (!folder && vscode.workspace.workspaceFolders?.length) continue;
+          const key = folder?.uri.toString() ?? '';
+          if (clients.has(key)) continue;
+          const project =
+            folder && vscode.workspace.getConfiguration('aplint', folder.uri).get('projectAnalysis', false);
+          const globs = patterns(extra, project);
           if (
             !vscode.languages.match(
               globs.map((pattern) => ({ scheme: 'file', pattern })),
@@ -27,17 +34,14 @@ export function activate(context: vscode.ExtensionContext) {
             )
           )
             continue;
-          const folder = vscode.workspace.getWorkspaceFolder(document.uri);
-          if (!folder && vscode.workspace.workspaceFolders?.length) continue;
-          const key = folder?.uri.toString() ?? '';
-          if (clients.has(key)) continue;
           const command = executable(context.extensionPath, config.get('serverPath', ''));
           const { LanguageClient } = await import('vscode-languageclient/node');
-          const project =
-            folder && vscode.workspace.getConfiguration('aplint', folder.uri).get('projectAnalysis', false);
           const files = project
             ? vscode.workspace.createFileSystemWatcher(
-                new vscode.RelativePattern(folder, '**/*.{cls,trigger,flow-meta.xml}'),
+                new vscode.RelativePattern(
+                  folder,
+                  '**/*.{cls,trigger,flow-meta.xml,flow,object,object-meta.xml,field-meta.xml}',
+                ),
               )
             : undefined;
           // Executable defaults to stdio. Explicit TransportKind.stdio appends an unsupported --stdio flag.
