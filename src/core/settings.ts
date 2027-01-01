@@ -7,7 +7,7 @@ export function executable(root: string, override: string, platform = process.pl
   return path || join(root, 'bin', platform === 'win32' ? 'aplint.exe' : 'aplint');
 }
 
-export function patterns(extra: string[]): string[] {
+export function patterns(extra: string[], project = false): string[] {
   return [
     ...new Set([
       '**/*.cls',
@@ -16,6 +16,16 @@ export function patterns(extra: string[]): string[] {
       '**/lwc/*/*.js',
       '**/lwc/*/*.ts',
       '**/aura/*/*{Controller,Helper,Renderer}.js',
+      ...(project
+        ? [
+            '**/*.permissionset-meta.xml',
+            '**/*.profile-meta.xml',
+            '**/*.field-meta.xml',
+            '**/*.object-meta.xml',
+            '**/*.object',
+            '**/*.flow',
+          ]
+        : []),
       ...extra.map((s) => s.trim()).filter(Boolean),
     ]),
   ];

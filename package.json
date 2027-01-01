@@ -69,7 +69,7 @@
           "type": "boolean",
           "default": false,
           "scope": "resource",
-          "description": "Index Apex references and Flow subflows in this workspace folder. Large projects may take longer to start and use more memory."
+          "description": "Index Apex references, Flow subflows and enabled metadata inventories in this workspace folder. Large projects may take longer to start and use more memory."
         },
         "aplint.serverPath": {
           "type": "string",

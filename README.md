@@ -94,7 +94,7 @@ Each workspace folder starts its own server when you open a matching file. The s
 | VS Code setting | Default | Purpose |
 | --- | --- | --- |
 | `aplint.enable` | `true` | Enable live linting |
-| `aplint.projectAnalysis` | `false` | Resolve Apex references and Flow subflows across files in this workspace folder |
+| `aplint.projectAnalysis` | `false` | Resolve Apex references, Flow subflows and enabled metadata checks across files in this workspace folder |
 | `aplint.serverPath` | Empty | Override the bundled server with an absolute executable path in machine settings |
 | `aplint.additionalFilePatterns` | `[]` | Include additional files in Regex checks, such as `["**/*.js", "**/*.cls-meta.xml"]` |
 
@@ -112,15 +112,26 @@ By default, aplint checks each open file independently. To include references fr
 
 Each workspace folder has its own index. For example, editing a caller can update an `UnusedMethod` warning in another open class before you save. Project mode also resolves interface map keys and Flow subflows. Only open files receive diagnostics. Loose files keep single-file checks.
 
-VS Code forwards changes to Apex classes, triggers and Flow metadata on disk. Run **aplint: Restart Language Server** after changing `sfdx-project.json`, object metadata or Visualforce controllers. Indexing large projects takes more time and memory at startup. If you override the bundled server, use aplint 0.10.3 or newer for project mode.
+VS Code forwards changes to Apex classes, triggers, Flows, objects and fields on disk. Run **aplint: Restart Language Server** after changing `sfdx-project.json`, ignore rules or Visualforce controllers. Indexing large projects takes more time and memory at startup. If you override the bundled server, use aplint 0.10.3 or newer for project mode.
 
 For a full report, run `aplint check .` from your project root with the [native CLI](https://github.com/mcarvin8/aplint#installation) or [Node.js CLI](https://github.com/mcarvin8/aplint-node#install).
 
-The ten [Salesforce metadata checks](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md#salesforce-metadata)
-run only in the CLI, even with project mode enabled. With aplint 0.14.0 or newer,
-enable only the metadata types your checkout contains in full under `[metadata]` in
-`aplint.toml`. Save your changes and run `aplint check force-app --select metadata`
-to check references on disk.
+### Salesforce metadata references
+
+Enable project analysis and open the folder containing `sfdx-project.json`. In `aplint.toml`,
+declare only inventories that are complete in your checkout. For example, if all local
+Apex classes are present, enable class references and method checks with this setting.
+
+```toml
+[metadata]
+complete-apex-classes = true
+```
+
+Open a permission set, profile, Flow or LWC import to see diagnostics. Adding an
+`@AuraEnabled` method in an unsaved Apex class can clear a missing-method warning in an
+open LWC. The bundled server supports these checks. Custom servers require aplint 0.14.1
+or newer. See [metadata configuration](https://github.com/mcarvin8/aplint/blob/main/docs/configuration.md#salesforce-metadata)
+for objects, fields, subflows and package dependencies.
 
 ## Documentation
 
