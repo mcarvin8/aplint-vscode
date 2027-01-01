@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/mcarvin8/aplint-vscode/compare/v0.7.3...v0.8.0) (2027-01-01)
+
+
+### Features
+
+* enable live metadata diagnostics with aplint 0.14.1 ([#29](https://github.com/mcarvin8/aplint-vscode/issues/29)) ([c06c1e0](https://github.com/mcarvin8/aplint-vscode/commit/c06c1e0d2c3c10c1065d6fb1e63ee40affb0b8ca))
+
 ## [0.7.3](https://github.com/mcarvin8/aplint-vscode/compare/v0.7.2...v0.7.3) (2026-12-31)
 
 
